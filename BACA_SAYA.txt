@@ -1,0 +1,3 @@
+Taruh file driver MySQL (mysql-connector-j-8.x.jar) di folder ini,
+lalu di NetBeans: klik kanan "Libraries" > Add JAR/Folder > pilih file tersebut.
+(Atau pakai Add Library > MySQL JDBC Driver kalau tersedia.)
