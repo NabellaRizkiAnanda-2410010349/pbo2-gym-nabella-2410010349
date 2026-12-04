@@ -1,0 +1,39 @@
+Deskripsi aplikasi
+
+Sistem Informasi Gym Fitness adalah aplikasi desktop berbasis Java Swing yang dibuat di NetBeans untuk mengelola data tempat fitness. Aplikasi ini terhubung ke database MySQL (Laragon) lewat JDBC, dan dibuat berdasarkan sistem di jurnal, yaitu pengelolaan data member, paket, trainer, dan pembayaran.
+
+Fitur utama:
+
+Login: validasi username dan password ke tabel users. Kalau salah, muncul pesan peringatan.
+Beranda: kartu ringkasan jumlah member, paket, trainer, dan total pembayaran yang masuk.
+Member: tambah, ubah, hapus, dan cari berdasarkan nama. Paket dipilih lewat daftar pilihan.
+Paket: kelola nama paket, durasi (bulan), dan harga.
+Trainer: kelola nama, spesialisasi, dan nomor HP.
+Pembayaran: catat pembayaran member (tanggal, jumlah, metode, keterangan). Jumlah terisi otomatis sesuai harga paket member, dan total pembayaran tampil di bawah tabel.
+Menu Akun: logout dan keluar dari aplikasi.
+
+Validasi dan pengaman data:
+
+Nama wajib diisi, nomor HP hanya boleh angka, tanggal memakai format yyyy-MM-dd, serta jumlah dan harga harus berupa angka.
+Penghapusan selalu meminta konfirmasi.
+Member yang sudah punya pembayaran tidak bisa dihapus, dan muncul pesan yang jelas.
+Kalau sebuah paket dihapus, member yang memakainya otomatis menjadi "tanpa paket".
+
+Tampilan: satu jendela utama dengan header hijau dan tab (Beranda, Member, Paket, Trainer, Pembayaran). Di setiap tab, form ada di sisi kiri dan tabel data di sisi kanan. Klik satu baris tabel untuk memunculkan datanya di form.
+
+Teknologi: Java (Swing), NetBeans, MySQL (Laragon), JDBC (MySQL Connector/J), dan HeidiSQL untuk mengelola database.
+
+Database gymfitness_9 memiliki 5 tabel:
+
+member: id_member, nama, jenis_kelamin, no_hp, alamat, tanggal_daftar, id_paket
+paket: id_paket, nama_paket, durasi_bulan, harga
+pembayaran: id_pembayaran, id_member, tanggal_bayar, jumlah, metode, keterangan
+trainer: id_trainer, nama, spesialisasi, no_hp
+users: id, username, password
+Cara menjalankan
+Buka Laragon, klik Start All, dan pastikan MySQL berstatus started.
+Buka HeidiSQL lewat tombol Database di Laragon. Pastikan database gymfitness_9 ada dengan 5 tabelnya, dan tabel users berisi akun admin. Kalau belum, impor gymfitness_9.sql lewat Berkas → Muat berkas SQL, lalu tekan F9.
+Buka proyek di NetBeans: File → Open Project, lalu pilih folder GymFitness.
+Pasang driver MySQL: klik kanan Libraries → Add JAR/Folder... → pilih mysql-connector-j-8.4.0.jar.
+Klik kanan proyek → Clean and Build, lalu tekan F6 untuk menjalankan.
+Login dengan username admin dan password admin123.
